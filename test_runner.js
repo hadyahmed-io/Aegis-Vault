@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const http = require('http');
 
 console.log('====================================================');
-console.log('🧪 UNIVERSAL PASSWORD MANAGER - E2E & REAL DOM TESTS');
+console.log('🧪 AEGIS VAULT - E2E & REAL DOM TESTS');
 console.log('====================================================\n');
 
 let passed = 0;
