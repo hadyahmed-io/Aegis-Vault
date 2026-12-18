@@ -4,6 +4,7 @@
   "description": "Aegis Vault — Zero-Knowledge Password Manager & Automated Credential Rotation Workstation",
   "main": "dist-electron/main/index.js",
   "scripts": {
+    "postinstall": "node scripts/ensure-electron.js",
     "dev": "vite",
     "build": "tsc && vite build",
     "prestart": "node scripts/ensure-build.js",

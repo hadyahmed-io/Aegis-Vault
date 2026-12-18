@@ -1,11 +1,19 @@
 ﻿$rootDir = $PSScriptRoot
+$electronPkg = Join-Path $rootDir "node_modules\electron\package.json"
 $electronExe = Join-Path $rootDir "node_modules\electron\dist\electron.exe"
 $mainEntry = Join-Path $rootDir "dist-electron\main\index.js"
 
-if (-not (Test-Path $electronExe)) {
+if (-not (Test-Path $electronPkg)) {
     Write-Host "Installing dependencies first..."
     Push-Location $rootDir
     npm install
+    Pop-Location
+}
+
+if (-not (Test-Path $electronExe)) {
+    Write-Host "Ensuring Electron runtime binary..."
+    Push-Location $rootDir
+    node scripts\ensure-electron.js
     Pop-Location
 }
 

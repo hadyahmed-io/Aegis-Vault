@@ -13,7 +13,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-if not exist ".\node_modules\electron\dist\electron.exe" (
+if not exist ".\node_modules\electron\package.json" (
     echo.
     echo ============================================================
     echo   AEGIS VAULT - First-Time Setup
@@ -33,6 +33,18 @@ if not exist ".\node_modules\electron\dist\electron.exe" (
     if errorlevel 1 (
         echo [WARNING] Playwright Chromium installation encountered an issue.
         echo You can run "npx playwright install chromium" manually later.
+    )
+)
+
+if not exist ".\node_modules\electron\dist\electron.exe" (
+    echo.
+    echo Verifying Electron runtime binary...
+    call node scripts\ensure-electron.js
+    if errorlevel 1 (
+        echo.
+        echo [ERROR] Failed to prepare Electron runtime binary.
+        pause
+        exit /b 1
     )
 )
 
