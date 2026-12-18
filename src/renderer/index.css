@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: #1E2C4F;
+  }
+
+  body {
+    @apply bg-[#060A15] text-[#F3F6FF] antialiased selection:bg-[#258BFF]/25 selection:text-white overflow-hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  input, select, textarea, button {
+    font-family: inherit;
+  }
+}
+
+/* Custom Native Desktop Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E2C4F;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2C4073;
+}
+
+/* ============================================================================
+ * AEGIS MIDNIGHT PRECISION — CORE DESIGN SYSTEM SURFACES & CONTROLS
+ * ============================================================================ */
+
+.aegis-app-bg,
+.aegis-shell-bg {
+  background-color: #060A15;
+  background-image:
+    radial-gradient(ellipse 85% 55% at 50% -12%, rgba(37, 139, 255, 0.11), transparent 72%),
+    radial-gradient(ellipse 55% 45% at 92% 105%, rgba(24, 213, 238, 0.06), transparent 68%),
+    radial-gradient(ellipse 40% 35% at 8% 85%, rgba(99, 53, 233, 0.05), transparent 65%);
+}
+
+.aegis-card,
+.aegis-surface {
+  background: linear-gradient(180deg, rgba(19, 28, 51, 0.92) 0%, rgba(13, 20, 38, 0.96) 100%);
+  border: 1px solid #1E2C4F;
+  box-shadow:
+    0 10px 28px -6px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.aegis-card-secondary {
+  background-color: #131C33;
+  border: 1px solid #1E2C4F;
+}
+
+.aegis-card-elevated {
+  background: linear-gradient(180deg, #192544 0%, #141E38 100%);
+  border: 1px solid #283A66;
+  box-shadow:
+    0 12px 32px -8px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+
+.aegis-card-interactive {
+  background: linear-gradient(180deg, rgba(19, 28, 51, 0.92) 0%, rgba(13, 20, 38, 0.96) 100%);
+  border: 1px solid #1E2C4F;
+  box-shadow:
+    0 8px 22px -6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  transition: all 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.aegis-card-interactive:hover {
+  border-color: rgba(37, 139, 255, 0.48);
+  background: linear-gradient(180deg, rgba(23, 34, 62, 0.96) 0%, rgba(16, 24, 45, 0.98) 100%);
+  box-shadow:
+    0 12px 30px -6px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(37, 139, 255, 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Form Inputs */
+.aegis-input {
+  background-color: #0A1020;
+  border: 1px solid #1E2C4F;
+  color: #F3F6FF;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+.aegis-input::placeholder {
+  color: #6E7FA3;
+}
+.aegis-input:hover:not(:focus):not(:disabled) {
+  border-color: #2C4073;
+}
+.aegis-input:focus {
+  outline: none;
+  border-color: #258BFF;
+  background-color: #0E162B;
+  box-shadow: 0 0 0 3px rgba(37, 139, 255, 0.18);
+}
+
+/* Primary Action Button */
+.aegis-btn-primary,
+.btn-electric-blue {
+  background: linear-gradient(180deg, #2B88FF 0%, #1764F5 100%);
+  border: 1px solid rgba(96, 165, 250, 0.38);
+  color: #FFFFFF;
+  box-shadow:
+    0 4px 16px -2px rgba(23, 100, 245, 0.48),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+  transition: all 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.aegis-btn-primary:hover:not(:disabled),
+.btn-electric-blue:hover:not(:disabled) {
+  background: linear-gradient(180deg, #3D95FF 0%, #1F70FF 100%);
+  border-color: rgba(147, 197, 253, 0.52);
+  box-shadow:
+    0 6px 22px -2px rgba(37, 139, 255, 0.6),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+}
+.aegis-btn-primary:active:not(:disabled),
+.btn-electric-blue:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+.aegis-btn-primary:disabled,
+.btn-electric-blue:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Secondary Action Button */
+.aegis-btn-secondary {
+  background: linear-gradient(180deg, #16203A 0%, #10182D 100%);
+  border: 1px solid #223257;
+  color: #D5E0F7;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  transition: all 140ms ease;
+}
+.aegis-btn-secondary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #1C294A 0%, #141F3A 100%);
+  border-color: #324A80;
+  color: #F3F6FF;
+}
+.aegis-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Danger Action Button */
+.aegis-btn-danger {
+  background: linear-gradient(180deg, rgba(240, 68, 114, 0.22) 0%, rgba(240, 68, 114, 0.12) 100%);
+  border: 1px solid rgba(240, 68, 114, 0.42);
+  color: #FF789C;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  transition: all 140ms ease;
+}
+.aegis-btn-danger:hover:not(:disabled) {
+  background: linear-gradient(180deg, #F04472 0%, #D92B5B 100%);
+  border-color: #FF6B93;
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px -2px rgba(240, 68, 114, 0.48);
+}
+
+/* Purple Premium Glow Button (Batch Rotation) */
+.btn-purple-glow {
+  background: linear-gradient(135deg, #6335E9 0%, #804DF8 100%);
+  border: 1px solid rgba(167, 139, 250, 0.34);
+  color: #FFFFFF;
+  box-shadow:
+    0 4px 18px -2px rgba(99, 53, 233, 0.48),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+  transition: all 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-purple-glow:hover:not(:disabled) {
+  background: linear-gradient(135deg, #7142F4 0%, #9263FC 100%);
+  border-color: rgba(196, 181, 253, 0.5);
+  box-shadow:
+    0 6px 24px 0 rgba(99, 53, 233, 0.62),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+}
+
+/* Custom Range Slider */
+input[type='range'].aegis-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #0A1020;
+  border: 1px solid #1E2C4F;
+  outline: none;
+}
+input[type='range'].aegis-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #3D95FF 0%, #1764F5 100%);
+  border: 2px solid #F3F6FF;
+  box-shadow: 0 0 10px rgba(37, 139, 255, 0.65);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+input[type='range'].aegis-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

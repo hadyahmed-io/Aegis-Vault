@@ -1,0 +1,19 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-electron/
+
+# Local encrypted vaults, backups, sessions, and logs
+*.uvault
+*.db.json
+*.db.json.tmp
+*.log
+backups/
+browser_profiles/
+screenshots/
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
