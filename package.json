@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "prestart": "node scripts/ensure-build.js",
     "start": "electron .",
     "app": "npm run build && electron .",
     "preview": "vite preview"

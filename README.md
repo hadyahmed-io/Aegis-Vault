@@ -46,17 +46,24 @@ Aegis Vault is a native desktop password manager and automated credential-rotati
 
 ## Getting Started
 
-### Install & Run in Development
+> **Prerequisite:** [Node.js (LTS)](https://nodejs.org/) v18 or later.
+
+### Quick Start on Windows (Recommended)
+After cloning the repository, simply double-click **`Start_App.bat`**:
+- On the first run, it automatically installs dependencies (`npm install`), installs Playwright Chromium, compiles the desktop bundle (`npm run build`), and launches **Aegis Vault**.
+- On every subsequent run, it opens **Aegis Vault** immediately.
+
+### Manual CLI Setup (Windows / macOS / Linux)
 ```bash
 npm install
 npx playwright install chromium
-npm run dev
-```
-
-### Build Production Bundle & Launch Desktop App
-```bash
 npm run build
 npm start
+```
+
+### Development Mode
+```bash
+npm run dev
 ```
 
 ### Run Verification Tests
